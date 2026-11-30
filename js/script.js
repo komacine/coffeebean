@@ -95,18 +95,19 @@ let observer = new IntersectionObserver((e) => {
     //if section 1이나 section last일때는 스크롤 액션 중지(return ; ) 
     //else 1회 스크롤 시 브라우저 전체 높이로(height : 100%) 아래 혹은 위로 이동해서 섹션 이동
     
+    const desktopScroll = window.matchMedia("(min-width: 1280px) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
     window.addEventListener("wheel", function(e){
-        e.preventDefault();
+        if (desktopScroll.matches) e.preventDefault();
     },{passive : false});
 
     var mHtml = $("html");
     var page = 1;
 
 
-    mHtml.animate({scrollTop : 0},10);
+    if (desktopScroll.matches && !location.hash) mHtml.animate({scrollTop : 0}, 10);
 
     $(window).on("wheel", function(e) {
-        if(mHtml.is(":animated")) return;
+        if (!desktopScroll.matches || mHtml.is(":animated")) return;
         if(e.originalEvent.deltaY > 0) {
             if(page == 5) return;
             page++;
@@ -159,6 +160,7 @@ let observer = new IntersectionObserver((e) => {
     }
 
     function mdSlide(){
+        $(".item").removeClass("is-current").eq(cnt).addClass("is-current");
         $('.item_txt p').not(':eq(' + cnt + ')').hide();
         $('.item_txt p').eq(cnt).show();
         
