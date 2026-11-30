@@ -23,8 +23,8 @@
     main, .home-page main { min-width: 0; height: auto; }
     main section { scroll-margin-top: 100px; }
     .txt_box { white-space: normal; }
-    .txt_box h1, .txt_box > h1 > span { font-size: clamp(33px, 8vw, 58px); line-height: 1.1; }
-    .txt_box h2 { font-size: clamp(20px, 5vw, 28px); line-height: 1.25; }
+    .txt_box h1, .txt_box > h1 > span { font-size: clamp(23px, 6.1vw, 42px); line-height: 1.1; }
+    .txt_box h2 { font-size: clamp(17px, 4.4vw, 24px); line-height: 1.25; }
     .txt_box p { font-size: 15px; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
 
     .home-page main > section { height: auto; }
