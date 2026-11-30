@@ -142,7 +142,7 @@ nav{
 }
 
 .logoContent{
-    content: url(./img/logo_h_w.png);
+    content: url(../img/roast-bean-logo-light.svg);
 }
 .white{
     filter: invert(1) brightness(2);
