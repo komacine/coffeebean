@@ -124,7 +124,8 @@ let observer = new IntersectionObserver((e) => {
 
     let sWidth = 220;
     let cnt = 0;
-    const totalSlides = $('.item').length - 4;
+    const captions = $('.item_caption p');
+    const totalSlides = captions.length;
 
     // 슬라이드 함수 호출
     mdSlide(); 
@@ -161,8 +162,8 @@ let observer = new IntersectionObserver((e) => {
 
     function mdSlide(){
         $(".item").removeClass("is-current").eq(cnt).addClass("is-current");
-        $('.item_txt p').not(':eq(' + cnt + ')').hide();
-        $('.item_txt p').eq(cnt).show();
+        captions.prop('hidden', true).eq(cnt).prop('hidden', false);
+        $('.item_count').text((cnt + 1) + ' / ' + totalSlides);
         
         $('.item_slide').animate({marginLeft: (cnt * -sWidth) + 'px'}, 500, function(){
         });
@@ -179,29 +180,14 @@ let observer = new IntersectionObserver((e) => {
         updateSWidth();
     }
 
-    let arrowR = $('.sec03 .item_txt .arrow_r')
-    let arrowL = $('.sec03 .item_txt .arrow_l')
-
-    arrowR.on('click', function(){
-        if (cnt < totalSlides){
-            cnt++;
-            mdSlide();
-        } else if (cnt == totalSlides){
-            $(this).off('click', function(){
-                cnt = 0;
-                mdSlide(); //아모르겠다
-            })
-            
-        }
-    })
-
-    arrowL.on('click', function(){
-        if (cnt > 0){
-            cnt--;
-            mdSlide();
-        } 
-        
-    })
+    $('.item_txt .arrow_r').on('click', function(){
+        cnt = (cnt + 1) % totalSlides;
+        mdSlide();
+    });
+    $('.item_txt .arrow_l').on('click', function(){
+        cnt = (cnt - 1 + totalSlides) % totalSlides;
+        mdSlide();
+    });
 
     //플로팅 버튼
     const topBtn = $('.go_top')

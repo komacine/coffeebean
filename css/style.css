@@ -379,30 +379,22 @@ main{
     align-items: center;
     z-index: 3;
 }
-.item_txt .arrow_l{
-    width: 20px;
-    height: 23px;
-    filter: invert(1);
-    display: inline;
-    cursor: pointer;
-    margin-left: 20px;
-    padding: 3px 0;
-}
-.item_txt .arrow_r{
-    width: 20px;
-    height: 23px;
-    filter: invert(1);
-    display: inline;
-    cursor: pointer;
-    margin-right: 20px;
-    padding: 3px 0;
-}
-
-.item_txt p{
+.item_txt button {
+    flex: 0 0 44px;
+    min-height: 44px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 0;
     color: white;
-    display: inline;
-    display: none;
 }
+.item_txt button img { width: 18px; height: 18px; filter: invert(1); }
+.item_txt button:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+.item_caption { flex: 1; min-width: 0; padding: 5px 0; text-align: center; }
+.item_count { display: block; color: #d1c6d9; font-size: 11px; line-height: 1.2; }
+.item_txt p { color: white; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.item_txt p[hidden] { display: none; }
+
 .item{
     width: 180px;
     height: 120px;

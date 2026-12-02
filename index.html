@@ -6,13 +6,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="./js/script.js?v=mobile1"></script>
+    <script src="./js/script.js?v=store5"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>로스트빈</title>
-    <link rel="stylesheet" href="./css/style.css?v=roastbean2">
+    <link rel="stylesheet" href="./css/style.css?v=store5">
     <!-- <link rel="stylesheet" href="./normalize.css"> -->
-    <link rel="stylesheet" href="./css/mobile.css?v=4">
+    <link rel="stylesheet" href="./css/mobile.css?v=5">
 </head>
 <body class="home-page">
     <header>
@@ -142,16 +142,17 @@
                         <a href="mdpage.html"><img src="./img/roast-product-03.webp" alt="상품1"></a>
                     </div>
                 </div>
-                <div class="item_txt">
-                    <img src="./img/icon/arrow_l.svg" alt="arrow_l" class="arrow_l">
-                    <a href="#">
+                <div class="item_txt" aria-label="추천 상품 탐색">
+                    <button type="button" class="arrow_l" aria-label="이전 상품"><img src="./img/icon/arrow_l.svg" alt=""></button>
+                    <div class="item_caption" aria-live="polite" aria-atomic="true">
+                        <span class="item_count">1 / 5</span>
                         <p>스페셜 다크초코 파우더 (907g)</p>
-                        <p>로스트빈 드립백(콜롬비아 다크) 5개입</p>
-                        <p>로스트빈 바닐라 라떼 12T</p>
-                        <p>로스트빈 얼그레이 바닐라라떼 8T</p>
-                        <p>Chamomile 250T</p>
-                    </a>
-                    <img src="./img/icon/arrow_r.svg" alt="arrow_r" class="arrow_r">
+                        <p hidden>로스트빈 드립백(콜롬비아 다크) 5개입</p>
+                        <p hidden>로스트빈 바닐라 라떼 12T</p>
+                        <p hidden>로스트빈 얼그레이 바닐라라떼 8T</p>
+                        <p hidden>Chamomile 250T</p>
+                    </div>
+                    <button type="button" class="arrow_r" aria-label="다음 상품"><img src="./img/icon/arrow_r.svg" alt=""></button>
                 </div>
             </div>
         </section>
